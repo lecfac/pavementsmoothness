@@ -15,7 +15,7 @@ interface Props {
   pointCloud?: Point3D[];
 }
 
-function ResultDisplay({ result, onNewMeasurement }: Props) {
+function ResultDisplay({ result, onNewMeasurement, pointCloud }: Props) {
   const mtdValue = result.mtd.toFixed(2);
   const confidencePercent = (result.confidence * 100).toFixed(1);
 
