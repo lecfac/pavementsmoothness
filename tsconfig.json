@@ -17,8 +17,8 @@
     "resolveJsonModule": true,
     "jsx": "react-jsx",
     "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
     "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
     "paths": {
       "@/*": ["./src/*"]
     }
