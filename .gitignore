@@ -11,3 +11,5 @@ dist/
 *~
 .cache/
 build/
+src/**/*.js
+src/**/*.js.map
