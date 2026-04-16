@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { reconstructFromMultiplePhotos } from '../services/photogrammetryService';
-import ResultDisplay from './ResultDisplay';
+import ResultDisplay, { type Point3D } from './ResultDisplay';
 import './MultiPhotoMode.css';
 
 interface Props {
@@ -14,6 +14,7 @@ interface MultiPhotoResult {
   photoUrl: string;
   pointCount: number;
   coverage: number;
+  pointCloud: Point3D[];
 }
 
 function MultiPhotoMode({ onBack }: Props) {
@@ -127,7 +128,8 @@ function MultiPhotoMode({ onBack }: Props) {
         timestamp: new Date().toLocaleString(),
         photoUrl: photos[0],
         pointCount: reconstruction.pointCloud.length,
-        coverage: reconstruction.coverage
+        coverage: reconstruction.coverage,
+        pointCloud: reconstruction.pointCloud
       };
 
       setResult(multiResult);
@@ -282,6 +284,7 @@ function MultiPhotoMode({ onBack }: Props) {
             timestamp: result.timestamp,
             photoUrl: result.photoUrl
           }}
+          pointCloud={result.pointCloud}
           onNewMeasurement={handleNewMeasurement}
         />
       )}

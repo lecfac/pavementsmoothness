@@ -1,10 +1,18 @@
 import React from 'react';
 import type { MTDResult } from './SinglePhotoMode';
+import PointCloudViewer from './PointCloudViewer';
 import './ResultDisplay.css';
+
+export interface Point3D {
+  x: number;
+  y: number;
+  z: number;
+}
 
 interface Props {
   result: MTDResult;
   onNewMeasurement: () => void;
+  pointCloud?: Point3D[];
 }
 
 function ResultDisplay({ result, onNewMeasurement }: Props) {
@@ -87,6 +95,10 @@ function ResultDisplay({ result, onNewMeasurement }: Props) {
           </div>
         </div>
       </div>
+
+      {pointCloud && pointCloud.length > 0 && (
+        <PointCloudViewer pointCloud={pointCloud} mtd={result.mtd} />
+      )}
 
       <div className="interpretation">
         <h3>Interpretation</h3>
